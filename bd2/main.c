@@ -27,6 +27,10 @@ void searchEmployee(Employee employees[], int count);
 double netSalary(Employee e);
 void sortEmployees(Employee employees[], int count);
 
+void saveEmployees(Employee employees[], int count);
+int loadEmployees(Employee employees[]);
+
+
 int main(void)
 {
     SetConsoleOutputCP(CP_UTF8);
@@ -34,7 +38,7 @@ int main(void)
 
     Employee employees[MAX] = {0};
     int count = 0, choice = -1, ch;
-
+    count = loadEmployees(employees);
     do {
         showMenu();
         printf("Сонголт: ");
@@ -56,6 +60,9 @@ int main(void)
             default: printf("0-5 хооронд сонгоно уу!\n");
         }
     } while (choice != 0);
+
+
+    saveEmployees(employees, count);
 
     return 0;
 }
@@ -300,4 +307,80 @@ void sortEmployees(Employee employees[], int count)
                employees[i].name,
                netSalary(employees[i]));
     }
+}
+
+
+void saveEmployees(Employee employees[], int count)
+{
+    FILE *file = fopen("data/employees.txt", "w");
+
+    if (file == NULL) {
+        printf("Файл нээж чадсангүй.\n");
+        return;
+    }
+
+    for (int i = 0; i < count; i++) {
+
+        Employee e = employees[i];
+
+        fprintf(file, "%d\n%s\n%s\n",
+                e.id, e.name, e.position);
+
+        fprintf(file, "%.17g %.17g\n",
+                e.hourlyRate, e.deduction);
+
+        for (int j = 0; j < 7; j++) {
+            fprintf(file, "%.17g ", e.hours[j]);
+        }
+
+        fprintf(file, "\n");
+    }
+
+    if (fclose(file) == 0)
+        printf("Мэдээлэл хадгалагдлаа.\n");
+    else
+        printf("Хадгалах үед алдаа гарлаа.\n");
+}
+
+int loadEmployees(Employee employees[])
+{
+    FILE *file = fopen("data/employees.txt", "r");
+
+    if (file == NULL)
+        return 0;
+
+    int count = 0;
+
+    while (count < MAX) {
+
+        Employee e;
+
+        if (fscanf(file, "%d", &e.id) != 1)
+            break;
+
+        if (fscanf(file, " %59[^\n]", e.name) != 1 ||
+            fscanf(file, " %59[^\n]", e.position) != 1 ||
+            fscanf(file, "%lf %lf",
+                   &e.hourlyRate, &e.deduction) != 2)
+            break;
+
+        int j;
+
+        for (j = 0; j < 7; j++) {
+            if (fscanf(file, "%lf", &e.hours[j]) != 1)
+                break;
+        }
+
+        if (j != 7)
+            break;
+
+        employees[count] = e;
+        count++;
+    }
+
+    fclose(file);
+
+    printf("%d ажилтан файлаас ачааллаа.\n", count);
+
+    return count;
 }
