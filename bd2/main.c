@@ -1,6 +1,7 @@
 
 #include <stdio.h>
 #include <windows.h>
+#include <string.h>
 
 #define MAX 20
 
@@ -20,6 +21,9 @@ void showEmployees(Employee employees[], int count);
 double readNumber(double min, double max);
 double totalHours(double hours[], int n);
 void showSalary(Employee employees[], int count);
+
+void searchEmployee(Employee employees[], int count);
+
 int main(void)
 {
     SetConsoleOutputCP(CP_UTF8);
@@ -42,8 +46,7 @@ int main(void)
         switch (choice) {
             case 1: addEmployee(employees, &count); break;
             case 2: showEmployees(employees, count); break;
-            case 3: printf("Ажилтан хайх\n"); break;
-            case 4: printf("Цалингаар эрэмбэлэх\n"); break;
+            case 3: searchEmployee(employees, count); break;            case 4: printf("Цалингаар эрэмбэлэх\n"); break;
             case 5: showSalary(employees, count); break;
                         case 0: printf("Программ дууслаа.\n"); break;
             default: printf("0-5 хооронд сонгоно уу!\n");
@@ -195,4 +198,54 @@ void showSalary(Employee employees[], int count)
         printf("Суутгал: %.2f төгрөг\n", deduction);
         printf("Гарт олгох: %.2f төгрөг\n", net);
     }
+}
+void searchEmployee(Employee employees[], int count)
+{
+    char key[64], idText[20];
+    int ch, found = 0;
+
+    if (count == 0) {
+        printf("Бүртгэл байхгүй.\n");
+        return;
+    }
+
+    while ((ch = getchar()) != '\n' && ch != EOF) {}
+
+    printf("ID эсвэл нэр оруулна уу: ");
+    if (fgets(key, sizeof(key), stdin) == NULL)
+        return;
+
+    int len = strlen(key);
+
+    if (len > 0 && key[len - 1] == '\n')
+        key[len - 1] = '\0';
+    else if (!feof(stdin)) {
+        while ((ch = getchar()) != '\n' && ch != EOF) {}
+        printf("Хайх утга хэт урт байна.\n");
+        return;
+    }
+
+    if (strlen(key) == 0) {
+        printf("Хайх утга хоосон байна.\n");
+        return;
+    }
+
+    for (int i = 0; i < count; i++) {
+
+        sprintf(idText, "%d", employees[i].id);
+
+        if (strcmp(key, idText) == 0 ||
+            strcmp(key, employees[i].name) == 0) {
+
+            printf("%d | %s | %s\n",
+                   employees[i].id,
+                   employees[i].name,
+                   employees[i].position);
+
+            found = 1;
+        }
+    }
+
+    if (found == 0)
+        printf("Ажилтан олдсонгүй.\n");
 }
