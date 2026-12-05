@@ -24,6 +24,9 @@ void showSalary(Employee employees[], int count);
 
 void searchEmployee(Employee employees[], int count);
 
+double netSalary(Employee e);
+void sortEmployees(Employee employees[], int count);
+
 int main(void)
 {
     SetConsoleOutputCP(CP_UTF8);
@@ -46,8 +49,9 @@ int main(void)
         switch (choice) {
             case 1: addEmployee(employees, &count); break;
             case 2: showEmployees(employees, count); break;
-            case 3: searchEmployee(employees, count); break;            case 4: printf("Цалингаар эрэмбэлэх\n"); break;
-            case 5: showSalary(employees, count); break;
+            case 3: searchEmployee(employees, count); break;           
+            case 4: sortEmployees(employees, count); break;           
+             case 5: showSalary(employees, count); break;
                         case 0: printf("Программ дууслаа.\n"); break;
             default: printf("0-5 хооронд сонгоно уу!\n");
         }
@@ -248,4 +252,52 @@ void searchEmployee(Employee employees[], int count)
 
     if (found == 0)
         printf("Ажилтан олдсонгүй.\n");
+}
+double netSalary(Employee e)
+{
+    double total = totalHours(e.hours, 7);
+    double gross;
+
+    if (total > 40) {
+        gross = 40 * e.hourlyRate
+              + (total - 40) * e.hourlyRate * 1.5;
+    } else {
+        gross = total * e.hourlyRate;
+    }
+
+    return gross - gross * e.deduction / 100;
+}
+
+void sortEmployees(Employee employees[], int count)
+{
+    if (count == 0) {
+        printf("Бүртгэл байхгүй.\n");
+        return;
+    }
+
+    for (int i = 0; i < count - 1; i++) {
+
+        for (int j = 0; j < count - 1 - i; j++) {
+
+            if (netSalary(employees[j]) <
+                netSalary(employees[j + 1])) {
+
+                Employee temp = employees[j];
+
+                employees[j] = employees[j + 1];
+
+                employees[j + 1] = temp;
+            }
+        }
+    }
+
+    printf("\nID | Нэр | Гарт олгох цалин\n");
+
+    for (int i = 0; i < count; i++) {
+
+        printf("%d | %s | %.2f\n",
+               employees[i].id,
+               employees[i].name,
+               netSalary(employees[i]));
+    }
 }
