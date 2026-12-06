@@ -1,0 +1,112 @@
+<?xml version='1.0' encoding='utf-8'?>
+<flowgorithm fileversion="2.11">
+    <attributes>
+        <attribute name="name" value="APL121 BD2" />
+        <attribute name="authors" value="Tsolmon" />
+        <attribute name="about" value="Үндсэн цэсийн загвар ба Bubble Sort туршилт. C программд файл, struct болон бусад үйлдэл хэрэгжинэ." />
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters />
+        <body>
+            <declare name="choice" type="Integer" array="False" size="" />
+            <assign variable="choice" expression="-1" />
+            <output expression="&quot;Файлаас мэдээлэл унших (C программ)&quot;" newline="True" />
+            <while expression="choice != 0">
+                <output expression="&quot;=== АЖИЛЧДЫН ЦАГ БҮРТГЭЛ ===&quot;" newline="True" />
+                <output expression="&quot;1. Ажилтан нэмэх&quot;" newline="True" />
+                <output expression="&quot;2. Жагсаалт харах&quot;" newline="True" />
+                <output expression="&quot;3. Ажилтан хайх&quot;" newline="True" />
+                <output expression="&quot;4. Цалингаар эрэмбэлэх&quot;" newline="True" />
+                <output expression="&quot;5. Цалингийн дэлгэрэнгүй&quot;" newline="True" />
+                <output expression="&quot;0. Гарах&quot;" newline="True" />
+                <output expression="&quot;Сонголт:&quot;" newline="True" />
+                <input variable="choice" />
+                <if expression="choice = 1">
+                    <then>
+                        <output expression="&quot;Ажилтан нэмэх (C: addEmployee)&quot;" newline="True" />
+                    </then>
+                    <else>
+                        <if expression="choice = 2">
+                            <then>
+                                <output expression="&quot;Жагсаалт харах (C: showEmployees)&quot;" newline="True" />
+                            </then>
+                            <else>
+                                <if expression="choice = 3">
+                                    <then>
+                                        <output expression="&quot;Ажилтан хайх (C: searchEmployee)&quot;" newline="True" />
+                                    </then>
+                                    <else>
+                                        <if expression="choice = 4">
+                                            <then>
+                                                <call expression="BubbleSort()" />
+                                            </then>
+                                            <else>
+                                                <if expression="choice = 5">
+                                                    <then>
+                                                        <output expression="&quot;Цалингийн дэлгэрэнгүй (C: showSalary)&quot;" newline="True" />
+                                                    </then>
+                                                    <else>
+                                                        <if expression="choice = 0">
+                                                            <then>
+                                                                <output expression="&quot;Файлд хадгалах (C: saveEmployees)&quot;" newline="True" />
+                                                            </then>
+                                                            <else>
+                                                                <output expression="&quot;0-5 хооронд сонгоно уу!&quot;" newline="True" />
+                                                            </else>
+                                                        </if>
+                                                    </else>
+                                                </if>
+                                            </else>
+                                        </if>
+                                    </else>
+                                </if>
+                            </else>
+                        </if>
+                    </else>
+                </if>
+            </while>
+        </body>
+    </function>
+    <function name="BubbleSort" type="None" variable="">
+        <parameters />
+        <body>
+            <declare name="count, i, j" type="Integer" array="False" size="" />
+            <declare name="salary" type="Real" array="True" size="20" />
+            <declare name="temp" type="Real" array="False" size="" />
+            <output expression="&quot;Ажилтны тоо (1-20):&quot;" newline="True" />
+            <input variable="count" />
+            <while expression="count &lt; 1 or count &gt; 20">
+                <output expression="&quot;1-20 хооронд оруулна уу:&quot;" newline="True" />
+                <input variable="count" />
+            </while>
+            <assign variable="i" expression="0" />
+            <while expression="i &lt; count">
+                <output expression="&quot;Гарт олгох цалин:&quot;" newline="True" />
+                <input variable="salary[i]" />
+                <assign variable="i" expression="i + 1" />
+            </while>
+            <assign variable="i" expression="0" />
+            <while expression="i &lt; count - 1">
+                <assign variable="j" expression="0" />
+                <while expression="j &lt; count - 1 - i">
+                    <if expression="salary[j] &lt; salary[j + 1]">
+                        <then>
+                            <assign variable="temp" expression="salary[j]" />
+                            <assign variable="salary[j]" expression="salary[j + 1]" />
+                            <assign variable="salary[j + 1]" expression="temp" />
+                        </then>
+                        <else />
+                    </if>
+                    <assign variable="j" expression="j + 1" />
+                </while>
+                <assign variable="i" expression="i + 1" />
+            </while>
+            <output expression="&quot;Эрэмбэлэгдсэн цалин:&quot;" newline="True" />
+            <assign variable="i" expression="0" />
+            <while expression="i &lt; count">
+                <output expression="salary[i]" newline="True" />
+                <assign variable="i" expression="i + 1" />
+            </while>
+        </body>
+    </function>
+</flowgorithm>
