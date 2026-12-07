@@ -31,23 +31,29 @@ void saveEmployees(Employee employees[], int count);
 int loadEmployees(Employee employees[]);
 
 
+int readInteger(int *value);
+
 int main(void)
 {
     SetConsoleOutputCP(CP_UTF8);
     SetConsoleCP(CP_UTF8);
 
     Employee employees[MAX] = {0};
-    int count = 0, choice = -1, ch;
+    int count = 0, choice = -1;
     count = loadEmployees(employees);
     do {
         showMenu();
         printf("Сонголт: ");
 
-        if (scanf("%d", &choice) != 1) {
-            while ((ch = getchar()) != '\n' && ch != EOF) {}
-            if (ch == EOF) break;
-            printf("Тоогоор оруулна уу!\n");
-            continue;
+   int result = readInteger(&choice);
+
+if (result == -1) break;
+
+if (result == 0) {
+    printf("Зөвхөн бүхэл тоо оруулна уу!\n");
+    continue;
+}
+        
         }
 
         switch (choice) {
@@ -90,12 +96,10 @@ void addEmployee(Employee employees[], int *count)
 
     printf("Ажилтны ID: ");
 
-    if (scanf("%d", &e.id) != 1 || e.id <= 0) {
-        while ((ch = getchar()) != '\n' && ch != EOF) {}
-        printf("ID эерэг бүхэл тоо байна.\n");
-        return;
-    }
-
+  if (readInteger(&e.id) != 1 || e.id <= 0) {
+    printf("ID эерэг бүхэл тоо байна.\n");
+    return;
+}
     for (int i = 0; i < *count; i++) {
         if (employees[i].id == e.id) {
             printf("ID давхардсан!\n");
@@ -220,7 +224,7 @@ void searchEmployee(Employee employees[], int count)
         return;
     }
 
-    while ((ch = getchar()) != '\n' && ch != EOF) {}
+    
 
     printf("ID эсвэл нэр оруулна уу: ");
     if (fgets(key, sizeof(key), stdin) == NULL)
@@ -383,4 +387,20 @@ int loadEmployees(Employee employees[])
     printf("%d ажилтан файлаас ачааллаа.\n", count);
 
     return count;
+}
+int readInteger(int *value)
+{
+    int ch, temp;
+    int valid = scanf("%d", &temp);
+
+    if (valid == EOF)
+        return -1;
+
+    while ((ch = getchar()) != '\n' && ch != EOF) {
+        if (ch != ' ' && ch != '\t')
+            valid = 0;
+    }
+    if (valid == 1)
+    *value = temp;
+    return valid == 1;
 }
