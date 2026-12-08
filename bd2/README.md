@@ -80,7 +80,7 @@ Terminal дээр bd2 хавтас руу орно.
 | 6 | Рекурсив функц | totalHours() |
 | 7 | Заагч ашиглах | addEmployee(), &count |
 | 8 | Файлд хадгалах, унших | saveEmployees(), loadEmployees() |
-| 9 | Буруу оролт шалгах | readNumber(), main(), addEmployee() |
+| 9 | Буруу оролт шалгах | readNumber(), readInteger(), addEmployee() |
 
 ### 8. Функцүүдийн тайлбар
 
@@ -97,6 +97,7 @@ Terminal дээр bd2 хавтас руу орно.
 | sortEmployees() | Цалингаар эрэмбэлэх |
 | saveEmployees() | Мэдээллийг файлд хадгалах |
 | loadEmployees() | Мэдээллийг файлаас унших |
+| readInteger() | Бүхэл тоон оролтыг шалгах |
 
 ### 9. Программын жишээ үр дүн
 
@@ -134,7 +135,7 @@ Terminal дээр bd2 хавтас руу орно.
 
 Эрэмбэлэлтийн алгоритм:
 
-![Bubble Sort](design_sort.png)
+![Bubble Sort](design%20_sort.png)
 
 ### 12. Туршилт
 
